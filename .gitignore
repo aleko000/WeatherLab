@@ -1,0 +1,15 @@
+# Visual Studio служебные файлы
+.vs/
+
+# Папки сборки
+bin/
+obj/
+
+# Файлы пользователя
+*.user
+*.suo
+*.userosscache
+
+# Временные файлы
+*.log
+*.tmp

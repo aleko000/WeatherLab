@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = ViewData["Title"] ?? "Прогноз";
+}
+<h1>@ViewData["Title"]</h1>
+<p>Начало недели: @ViewBag.WeekStart</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Дата</th><th>Температура, °C</th><th>Условия</th><th>Рекомендация</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var day in ViewBag.Forecast)
+        {
+            int temperature = day.Temp;
+            string recommendation;
+            // Условный оператор: в зависимости от температуры даём совет
+            if (temperature > 30)
+                recommendation = "Очень жарко, пейте больше воды!";
+            else if (temperature > 20)
+                recommendation = "Отличная погода для прогулки";
+            else if (temperature > 0)
+                recommendation = "Возьмите лёгкую куртку";
+            else
+                recommendation = "Оденьтесь теплее, возможен гололёд";
+
+                <tr>
+                    <td>@day.Date</td>
+                    <td>@temperature</td>
+                    <td>@day.Condition</td>
+                    <td>@recommendation</td>
+                </tr>
+        }
+    </tbody>
+</table>
+
+<p><i>Данные обновлены: @DateTime.Now.ToString("HH:mm")</i></p>

@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = ViewData["Title"] ?? "Погода сегодня";
+}
+<h1>@ViewData["Title"]</h1>
+
+<div class="card" style="width: 18rem; margin: 20px 0;">
+    <div class="card-body">
+        <h5 class="card-title">@ViewData["Date"]</h5>
+        <p class="card-text">
+            Температура: <strong>@ViewData["Temperature"]°C</strong>
+            <br/>
+            @ViewData["Condition"]
+        </p>
+    </div>
+</div>
+
+@{
+    int temp = (int)ViewData["Temperature"];
+}
+@* Условный оператор: меняем фон в зависимости от температуры *@
+<div style="padding: 15px; background-color: @(temp > 25 ? "#ffcccc" : (temp < 0 ? "#ccddff" : "#eeffee")); border-radius: 8px;">
+    @if (temp > 25)
+    {
+            <p>🌞 Сегодня жарко, не забудьте головной убор!</p>
+    }
+    else if (temp < 0)
+    {
+            <p>❄️ Морозно – одевайтесь по погоде, возможен снег.</p>
+    }
+    else
+    {
+            <p>🌤️ В целом комфортная погода.</p>
+    }
+</div>
+
+<p style="margin-top: 20px;">
+    <a href="/weather/forecast" class="btn btn-primary">Прогноз на неделю</a>
+    <a href="/weather/city?cityName=Москва" class="btn btn-secondary">Погода в Москве</a>
+</p>

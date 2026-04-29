@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = ViewData["Title"] ?? "Погода в городе";
+}
+<h1>@ViewData["Title"]</h1>
+
+@if (ViewBag.ErrorMessage != null)
+{
+        <div class="alert alert-warning">@ViewBag.ErrorMessage</div>
+}
+else
+{
+        <div class="city-weather">
+            <h2>@ViewBag.City</h2>
+            <ul>
+                <li>Температура: <strong>@ViewBag.Temp°C</strong></li>
+                <li>Влажность: @ViewBag.Humidity%</li>
+                <li>Давление: @ViewBag.Pressure гПа</li>
+            </ul>
+            <p><small>Проверено: @ViewData["CheckedDate"] в @ViewData["Time"]</small></p>
+        </div>
+}
+
+@* Условный оператор: если город — Москва, показываем заметку *@
+@{
+    string city = ViewBag.City as string ?? "";
+}
+@if (city.Equals("Москва", StringComparison.OrdinalIgnoreCase))
+{
+        <p style="color:darkgreen;">📌 Столичная сводка: Пробки 7 баллов, возможны осадки.</p>
+}
+
+<div style="margin-top: 20px;">
+    <a href="/weather/forecast" class="btn btn-outline-primary">Прогноз на неделю</a>
+    <a href="/weather/today" class="btn btn-outline-secondary">Погода сегодня</a>
+</div>
+
+<p class="mt-3"><em>Попробуйте другой город: /weather/city?cityName=Сочи</em></p>
