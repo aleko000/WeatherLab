@@ -3,6 +3,12 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+// –егистраци€ репозитори€ в DI-контейнере 
+// »спользуем Scoped Ц один экземпл€р на HTTP-запрос
+// –егистраци€ репозитори€ в DI-контейнере (раздел 1.4)
+// »спользуем AddScoped Ц один экземпл€р на HTTP-запрос
+builder.Services.AddScoped<weatherlab.Repositories.IBookRepository, weatherlab.Repositories.InMemoryBookRepository>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
