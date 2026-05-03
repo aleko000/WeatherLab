@@ -7,7 +7,7 @@
 @* TempData используется для отображения сообщений об успехе *@
 @if (TempData["SuccessMessage"] != null)
 {
-    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
 }
 
 <p>
@@ -28,23 +28,27 @@
     <tbody>
         @foreach (var book in Model)
         {
-            <tr>
-                <td>@book.Id</td>
-                <td>@book.Title</td>
-                <td>@book.Author</td>
-                <td>@book.Year</td>
-                <td>
+                <tr>
+                    <td>@book.Id</td>
+                    <td>@book.Title</td>
+                    <td>@book.Author</td>
+                    <td>@book.Year</td>
+                    <td>
                     @if (book.IsAvailable)
-                    { <span class="badge bg-success">Да</span> }
+                    {
+                        <span class="badge bg-success">Да</span>
+                    }
                     else
-                    { <span class="badge bg-danger">Нет</span> }
-                </td>
-                <td>
-                    <a asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-info">Детали</a>
-                    <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-warning">Изменить</a>
-                    <a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-danger">Удалить</a>
-                </td>
-            </tr>
+                    {
+                        <span class="badge bg-danger">Нет</span>
+                    }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-info">Детали</a>
+                        <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-warning">Изменить</a>
+                        <a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-danger">Удалить</a>
+                    </td>
+                </tr>
         }
     </tbody>
 </table>

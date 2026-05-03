@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Xml.Linq;
-using weatherlab.Models;
-using weatherLab.Models;
-using weatherLab.Repositories;
+using weatherlab.Models;  // Чтобы видеть класс Book
 
 namespace weatherlab.Repositories
 {
@@ -23,9 +20,9 @@ namespace weatherlab.Repositories
             SeedData(); // Заполнение тестовыми данными
         }
 
+        // Начальные тестовые данные (минимум 3 записи)
         private void SeedData()
         {
-            // Минимум 3 записи согласно заданию
             Add(new Book
             {
                 Title = "Война и мир",
@@ -82,7 +79,7 @@ namespace weatherlab.Repositories
                 existing.Genre = book.Genre;
                 existing.Year = book.Year;
                 existing.IsAvailable = book.IsAvailable;
-                // Примечание: дату добавления мы не меняем
+                // CreatedDate мы не храним, поэтому не обновляем
             }
         }
 

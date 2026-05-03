@@ -1,7 +1,8 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace MvcLab1.Models
+// Пространство имён соответствует твоему проекту - weatherlab
+namespace weatherlab.Models
 {
     /// <summary>
     /// Модель "Книга" – описывает сущность предметной области.
@@ -21,11 +22,11 @@ namespace MvcLab1.Models
         // Первичный ключ (не требует валидации, генерируется репозиторием)
         public int Id { get; set; }
 
-        // --- Атрибуты валидации демонстрируют теорию из раздела 1.2 ---
+        // --- Атрибуты валидации  ---
 
         [Required(ErrorMessage = "Название книги обязательно")]
         [StringLength(200, MinimumLength = 1, ErrorMessage = "Название должно быть от 1 до 200 символов")]
-        [Display(Name = "Название")]
+        [Display(Name = "Название")]  // [Display] задаёт подпись поля в представлениях и ошибках
         public string Title { get; set; }
 
         [Required(ErrorMessage = "Автор обязателен")]
@@ -48,14 +49,14 @@ namespace MvcLab1.Models
         [Display(Name = "Жанр")]
         public string Genre { get; set; }
 
-        [Range(1900, 2026, ErrorMessage = "Год должен быть от 1900 до текущего")] // Можно динамически, но упростим
+        [Range(1900, 2026, ErrorMessage = "Год должен быть от 1900 до текущего")]
         [Display(Name = "Год издания")]
         public int Year { get; set; }
 
         [Display(Name = "Доступна")]
         public bool IsAvailable { get; set; }
 
-        // Бизнес-логика: расчёт времени чтения (страницы / 30 минут)
+        // Бизнес-логика: расчёт времени чтения (количество 30-минутных блоков)
         public double GetReadingTime()
         {
             if (Pages <= 0) return 0;
