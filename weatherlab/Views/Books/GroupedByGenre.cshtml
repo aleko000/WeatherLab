@@ -1,0 +1,26 @@
+﻿@model IEnumerable<weatherlab.Models.Book>
+@{
+    ViewData["Title"] = "Группировка по жанрам";
+}
+<h1>Группировка по жанрам</h1>
+
+@{
+    var grouped = Model.GroupBy(b => b.Genre).OrderBy(g => g.Key);
+}
+@foreach (var group in grouped)
+{
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5>@group.Key <span class="badge bg-secondary">@group.Count() книг</span></h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                @foreach (var book in group)
+                {
+                            <li class="list-group-item">@book.Title – @book.Author (@book.Year)</li>
+                }
+                </ul>
+            </div>
+        </div>
+}
+<a asp-action="Index" class="btn btn-secondary">Назад</a>

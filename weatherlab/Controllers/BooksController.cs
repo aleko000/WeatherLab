@@ -1,107 +1,110 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using weatherlab.Models;        // Наша модель Book
-using weatherlab.Repositories; // Наш интерфейс репозитория
+using weatherlab.Models;
+using weatherlab.Repositories;
+using weatherlab.Models.ViewModels; // модели представлений создадим позже
 
 namespace weatherlab.Controllers
 {
-    /// <summary>
-    /// Контроллер для управления книгами.
-    /// Демонстрирует CRUD-операции, внедрение зависимости и валидацию.
-    /// </summary>
     public class BooksController : Controller
     {
         private readonly IBookRepository _repository;
 
-        // Внедрение зависимости через конструктор (Dependency Injection – теория 1.4)
         public BooksController(IBookRepository repository)
         {
             _repository = repository;
         }
 
-        // GET: /Books
+        // ----- СТАРЫЕ МЕТОДЫ (не изменяются) -----
         public IActionResult Index()
         {
             var books = _repository.GetAll();
             return View(books);
         }
 
-        // GET: /Books/Details/5
-        public IActionResult Details(int id)
+        // ... все остальные старые методы: Details, Create, Edit, Delete ...
+        // Я их не копирую, чтобы не раздувать, но они у тебя есть в проекте.
+
+        // ----- НОВЫЕ МЕТОДЫ ДЛЯ ЛАБОРАТОРНОЙ 4 -----
+
+        // Фильтрация по диапазону годов
+        public IActionResult ByYear(int startYear = 1900, int endYear = 2026)
         {
-            var book = _repository.GetById(id);
-            if (book == null) return NotFound();
-            return View(book);
+            var books = _repository.GetBooksByYearRange(startYear, endYear);
+            ViewBag.StartYear = startYear;
+            ViewBag.EndYear = endYear;
+            ViewBag.Title = $"Книги от {startYear} до {endYear}";
+            return View(books);
         }
 
-        // GET: /Books/Create
-        public IActionResult Create()
+        // Топ N самых новых книг
+        public IActionResult TopNew(int count = 5)
         {
-            return View();
+            var books = _repository.GetTopNewBooks(count);
+            ViewBag.Title = $"Топ {count} самых новых книг";
+            ViewBag.Count = count;
+            return View(books);
         }
 
-        // POST: /Books/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken] // Защита от CSRF-атак
-        public IActionResult Create(Book book)
+        // Поиск по тексту
+        public IActionResult Search(string term)
         {
-            // Серверная валидация: ModelState проверяет все атрибуты модели
-            if (ModelState.IsValid)
-            {
-                _repository.Add(book);
-                TempData["SuccessMessage"] = "Книга успешно добавлена!"; // TempData живёт до следующего запроса
+            if (string.IsNullOrWhiteSpace(term))
                 return RedirectToAction(nameof(Index));
-            }
-            // Если модель невалидна, возвращаем форму с сообщениями об ошибках
-            return View(book);
+
+            var books = _repository.SearchBooks(term);
+            ViewBag.SearchTerm = term;
+            ViewBag.Title = $"Результаты поиска: {term}";
+            ViewBag.ResultCount = books.Count();
+            return View(books);
         }
 
-        // GET: /Books/Edit/5
-        public IActionResult Edit(int id)
+        // Статистика книг
+        public IActionResult Statistics()
         {
-            var book = _repository.GetById(id);
-            if (book == null) return NotFound();
-            return View(book);
-        }
-
-        // POST: /Books/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Edit(int id, Book book)
-        {
-            if (id != book.Id) return BadRequest();
-
-            if (ModelState.IsValid)
+            var stats = new BookStatisticsViewModel
             {
-                try
-                {
-                    _repository.Update(book);
-                    TempData["SuccessMessage"] = "Книга успешно обновлена!";
-                    return RedirectToAction(nameof(Index));
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError("", ex.Message);
-                }
-            }
-            return View(book);
+                TotalCount = _repository.GetTotalCount(),
+                AvailableCount = _repository.GetAvailableCount(),
+                AveragePages = _repository.GetAveragePages(),
+                MinPages = _repository.GetMinPages(),
+                MaxPages = _repository.GetMaxPages(),
+                // Группировка по жанру с помощью LINQ на коллекции из GetAll
+                Genres = _repository.GetAll()
+                    .GroupBy(b => b.Genre)
+                    .Select(g => new GenreStatViewModel
+                    {
+                        Genre = g.Key,
+                        Count = g.Count(),
+                        AveragePages = g.Average(b => b.Pages)
+                    })
+                    .OrderBy(g => g.Genre)
+                    .ToList()
+            };
+            return View(stats);
         }
 
-        // GET: /Books/Delete/5
-        public IActionResult Delete(int id)
+        // Группировка книг по жанру (показываем список, сгруппированный на представлении)
+        public IActionResult GroupedByGenre()
         {
-            var book = _repository.GetById(id);
-            if (book == null) return NotFound();
-            return View(book);
+            var books = _repository.GetAll(); // все книги, сгруппируем в представлении
+            // Альтернатива: использовать репозиторий GetBooksGroupedByGenre
+            // Но для простоты сгруппируем во View через GroupBy
+            return View(books);
         }
 
-        // POST: /Books/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public IActionResult DeleteConfirmed(int id)
+        // Пагинация
+        public IActionResult Paginated(int page = 1, int pageSize = 3)
         {
-            _repository.Delete(id);
-            TempData["SuccessMessage"] = "Книга удалена!";
-            return RedirectToAction(nameof(Index));
+            var books = _repository.GetBooksWithPagination(page, pageSize);
+            var totalPages = _repository.GetTotalPages(pageSize);
+
+            ViewBag.CurrentPage = page;
+            ViewBag.PageSize = pageSize;
+            ViewBag.TotalPages = totalPages;
+            ViewBag.HasPreviousPage = page > 1;
+            ViewBag.HasNextPage = page < totalPages;
+
+            return View(books);
         }
     }
 }

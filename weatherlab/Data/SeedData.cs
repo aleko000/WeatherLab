@@ -2,17 +2,14 @@
 
 namespace weatherlab.Data
 {
-    // Класс для начального заполнения базы данных тестовыми книгами.
     public static class SeedData
     {
-        // Метод проверяет, есть ли уже книги в базе, и если нет — добавляет три штуки.
         public static async Task InitializeAsync(AppDbContext context)
         {
-            // Если хоть одна книга есть, пропускаем заполнение.
+            // Если хоть одна книга есть — выходим
             if (context.Books.Any())
                 return;
 
-            // Создаём массив книг для вставки.
             var books = new Book[]
             {
                 new Book
@@ -44,12 +41,80 @@ namespace weatherlab.Data
                     Genre = "Мистика",
                     Year = 1967,
                     IsAvailable = false
+                },
+                new Book
+                {
+                    Title = "Три товарища",
+                    Author = "Эрих Мария Ремарк",
+                    ISBN = "978-5-17-079874-1",
+                    Pages = 448,
+                    Genre = "Роман",
+                    Year = 1936,
+                    IsAvailable = true
+                },
+                new Book
+                {
+                    Title = "Убить пересмешника",
+                    Author = "Харпер Ли",
+                    ISBN = "978-5-17-085908-3",
+                    Pages = 384,
+                    Genre = "Драма",
+                    Year = 1960,
+                    IsAvailable = true
+                },
+                new Book
+                {
+                    Title = "Гарри Поттер и философский камень",
+                    Author = "Джоан Роулинг",
+                    ISBN = "978-5-389-16351-5",
+                    Pages = 320,
+                    Genre = "Фэнтези",
+                    Year = 1997,
+                    IsAvailable = true
+                },
+                new Book
+                {
+                    Title = "Код да Винчи",
+                    Author = "Дэн Браун",
+                    ISBN = "978-5-17-095398-1",
+                    Pages = 576,
+                    Genre = "Детектив",
+                    Year = 2003,
+                    IsAvailable = false
+                },
+                new Book
+                {
+                    Title = "Песнь льда и пламени",
+                    Author = "Джордж Мартин",
+                    ISBN = "978-5-17-088492-6",
+                    Pages = 864,
+                    Genre = "Фэнтези",
+                    Year = 1996,
+                    IsAvailable = true
+                },
+                new Book
+                {
+                    Title = "Шерлок Холмс: сборник",
+                    Author = "Артур Конан Дойл",
+                    ISBN = "978-5-17-108258-0",
+                    Pages = 640,
+                    Genre = "Детектив",
+                    Year = 1892,
+                    IsAvailable = true
+                },
+                new Book
+                {
+                    Title = "Алхимик",
+                    Author = "Пауло Коэльо",
+                    ISBN = "978-5-17-082513-4",
+                    Pages = 224,
+                    Genre = "Приключения",
+                    Year = 1988,
+                    IsAvailable = true
                 }
             };
 
-            // AddRangeAsync добавляет все книги за раз, что быстрее.
             await context.Books.AddRangeAsync(books);
-            // Сохраняем изменения в базе.
             await context.SaveChangesAsync();
         }
     }

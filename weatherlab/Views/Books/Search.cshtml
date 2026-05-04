@@ -1,0 +1,40 @@
+﻿@model IEnumerable<weatherlab.Models.Book>
+@{
+    ViewData["Title"] = ViewBag.Title;
+}
+<h1>@ViewBag.Title</h1>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-auto">
+        <input type="text" name="term" class="form-control" placeholder="Поиск по названию, автору, жанру" value="@ViewBag.SearchTerm" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Найти</button>
+        <a asp-action="Index" class="btn btn-secondary">Сброс</a>
+    </div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(ViewBag.SearchTerm) && !Model.Any())
+{
+        <div class="alert alert-info">По запросу "@ViewBag.SearchTerm" ничего не найдено</div>
+}
+
+@if (Model.Any())
+{
+        <p>Найдено книг: @ViewBag.ResultCount</p>
+        <div class="row">
+        @foreach (var book in Model)
+        {
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">@book.Title</h5>
+                                <p class="card-text">@book.Author</p>
+                                <p class="card-text text-muted">@book.Genre, @book.Year</p>
+                                <a asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-info">Детали</a>
+                            </div>
+                        </div>
+                    </div>
+        }
+        </div>
+}

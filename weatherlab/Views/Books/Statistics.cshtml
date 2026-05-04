@@ -1,0 +1,62 @@
+﻿@model weatherlab.Models.ViewModels.BookStatisticsViewModel
+@{
+    ViewData["Title"] = "Статистика книг";
+}
+<h1>Статистика книг</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Всего книг</h5>
+                <p class="card-text display-4">@Model.TotalCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">В наличии</h5>
+                <p class="card-text display-4">@Model.AvailableCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">Средние страницы</h5>
+                <p class="card-text display-4">@Model.AveragePages.ToString("F1")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Диапазон страниц</h5>
+                <p class="card-text">от @Model.MinPages до @Model.MaxPages</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>Статистика по жанрам</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Жанр</th>
+            <th>Количество</th>
+            <th>Средние страницы</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var genre in Model.Genres)
+        {
+                <tr>
+                    <td>@genre.Genre</td>
+                    <td>@genre.Count</td>
+                    <td>@genre.AveragePages.ToString("F1")</td>
+                </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Index" class="btn btn-secondary">Назад</a>
